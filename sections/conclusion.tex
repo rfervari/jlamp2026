@@ -8,7 +8,10 @@ Our work is closely related to the graded relation updates of~\cite{FFM25}, wher
 
 Several directions remain open. The first concerns computational aspects. We plan to investigate the decidability and complexity of the model-checking problem, and to develop a  model checker integrating the probabilistic sabotage, bridge, and swap operators. Although developed in a different context, rPRISM~\cite{FRMC19}, a tool integrated with PRISM, could serve as a starting point.
 
-The second direction concerns proof theory. Axiomatic systems for these logics are yet to be defined, in particular tableau-based methods inspired by, e.g.,~\cite{ArecesFH13,Fervari14,KozhemiachenkoS26}, together with implementations extending, e.g.,~\cite{HoffmannA09,ArecesFHM16}.
+The second direction concerns model theory and proof theory. On the one hand, although invariance and Hennessy-Milner theorems provide general characterizations of each logic's expressive power, it would be interesting to use bisimulations to compare the relative expressivity of the three logics we introduced. Moreover, an interesting question is whether we can recover non-probabilistic counterparts of our modalities, and which properties they satisfy. Our developments are a first step towards answering these questions. 
+On the other hand, axiomatic systems for these logics are yet to be defined, in particular tableau-based methods inspired by, e.g.,~\cite{ArecesFH13,Fervari14,KozhemiachenkoS26}, together with implementations extending, e.g.,~\cite{HoffmannA09,ArecesFHM16}.
+
+
 
 The third direction concerns variations of the operators themselves. In our approach, after the model is changed we move to a new accessible state (with an appropriate probability); an alternative is to update the model without leaving the current state (see, e.g.,~\cite{GierasimczukKV09}). We also plan to study global versions of the operators, in which changes are not local but can occur anywhere in the transition probability matrix, and general probabilistic updates, as done in~\cite{ArecesFH15} for the non-probabilistic case. Finally, restricted variants designed for particular purposes, as in epistemic logic, deserve further attention, particularly regarding their consequences for decidability and expressivity.
 
