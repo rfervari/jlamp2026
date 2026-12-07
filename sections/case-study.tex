@@ -36,7 +36,7 @@ In this paper, we consider a simplified model of cellular dynamics in which DNA 
 \label{ex_apop}
 \end{figure}
 
-The model $\M=(W,P,V)$ consists of three states, namely, $W=\{h,d,a\}$, representing the cell being $healthy$ ($h$), $damaged$ ($d$), or undergoing $apoptosis$~($a$). The transition probabilities are given by the matrix shown in Table~\ref{ex_matrix}. The valuation function $V:\{H,D,A\}\rightarrow 2^W$ assigns the following sets of states to the respective atomic propositions: $V(H)=\{h\}$, $V(D)=\{d\}$, and $V(A)=\{a\}$.
+Let $\prop=\{H,D,A\}$. The model $\M=(W,P,V)$ consists of three states, namely, $W=\{h,d,a\}$, representing the cell being $healthy$ ($h$), $damaged$ ($d$), or undergoing $apoptosis$~($a$). The transition probabilities are given by the matrix shown in Table~\ref{ex_matrix}. The valuation function $V:\prop \rightarrow 2^W$ assigns the following sets of states to the respective atomic propositions: $V(H)=\{h\}$, $V(D)=\{d\}$, and $V(A)=\{a\}$.
 
 
 \begin{table}[h!]
@@ -53,7 +53,7 @@ The model $\M=(W,P,V)$ consists of three states, namely, $W=\{h,d,a\}$, represen
 \end{table}
 
 
-While such a simple model is easy to understand, it fails to fully capture the complex dynamics of the system. Indeed, the fact that cumulative DSB lesions lead to an increased risk of cellular apoptosis, is not captured by it. Nevertheless, relation-changing operators can be used to naturally describe changes in transition probabilities.
+While such a simple model is easy to understand, it fails to fully capture the complex dynamics of the system. Indeed, the fact that cumulative DSB lesions lead to an increased risk of cellular apoptosis is not captured by it. Nevertheless, relation-changing operators can be used to naturally describe changes in transition probabilities.
 
 For instance, consider the formula $\Diamond_{0.3} A$, that holds whenever:
 

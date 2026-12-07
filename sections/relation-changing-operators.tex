@@ -2,7 +2,7 @@
 
 This section presents our main contribution, which is defining novel languages that extend probabilistic modal logic with a relation-changing modality, interpreted over probabilistic Kripke structures. The languages extend those in e.g.~\cite{ShiraziA07,ALDINI2024109167}. 
 The `update' modality (written generally $\blacklozenge_{\sigma}$ here) will have three possible interpretations. First, as a sabotage-like modality (see~\cite{Fervari14,ArecesFH15,Aucher&vanBenthem&Grossi18})
-in which the probability is subtracted from the edge accessing a chosen successor of the evaluation point, while it is transferred to another edge. Second, we introduce a bridge-like modality (see~\cite{Fervari14,ArecesFH15}), in which the probability is instead taken from some edge to be added to the edge accessing the chosen successor.  Third, a swap modality (see~\cite{ArecesFH14,Fervari14,ArecesFH15}) that, combining the previously described updates, transfers the probability from one edge to its converse. 
+in which the probability is subtracted from the edge accessing a chosen successor of the evaluation point, while the removed probability is distributed proportionally among the rest of outgoing transitions. Second, we introduce a bridge-like modality (see~\cite{Fervari14,ArecesFH15}), in which the probability is instead taken from some edge to be added to the edge accessing the chosen successor.  Third, a swap modality (see~\cite{ArecesFH14,Fervari14,ArecesFH15}) that, combining the previously described updates, transfers the probability from one edge to its converse. 
 % Models are of the form $\model=(W,P,V)$, where $W$ is a set of states or worlds, $V:\prop \rightarrow 2^W$ is a standard valuation function, and $P:W\times W \times [0,1]$ and is such that for all $w\in W$, 
 % \[
 %     \sum_{w'\in W} P(w,w') = 1
@@ -21,7 +21,7 @@ The idea of changing a probabilistic relation implies that the transition probab
     Prob(W)=\{P\in [0,1]^{W\times W}:\forall w\in W,\displaystyle\sum_{w' \in W} P(w, w') = 1\}.
 \]
 
-In the forthcoming sections, we will provide different interprerations for the~$\blacklozenge_\rho$ modality.
+In the forthcoming sections, we will provide different interpretations for the~$\blacklozenge_\rho$ modality.
 % In what follows, we will denote  by $\model , u \equiv_{(-)} \model' , u'$ whenever $\model , u \models \varphi$ iff $\model' , u' \models \varphi$ for all $\varphi \in \form $ with the sabotage semantics.
 
 
@@ -47,7 +47,7 @@ the satisfaction relation $\models$ recursively as follows:
     \item $P^{-(w,v)}_\rho(s,t)=P(s,t)$, if $s\neq w$.
 \end{itemize}
 
-Note that  $\model^{-(w,v)}_\rho$ is a well-formed probabilistic Kripke model, since it is updated in the context of the precondition $P(w,v)\geq \rho$ and, according to its definition, $P^{-(w,v)}_\rho\in Prob(W)$.
+Note that  $\model^{-(w,v)}_\rho$ is a well-formed probabilistic Kripke model, since it is updated in the context of the preconditions $\rho \leq P(w,v)$ and $P(w,v)<1$: while the former guarantees the value to be removed is smaller or equal than the current probability in the selected edge, the latter avoids division by $0$ in the second item above. Thus, we always have that $P^{-(w,v)}_\rho\in Prob(W)$.
 \end{definition}
 
 In the rest of the paper, we will denote  by $\model , u \equiv_{\mathsf{sb}} \model' , u'$ whenever $\model , u \models \varphi$ iff $\model' , u' \models \varphi$ for all $\varphi \in \form $ with the sabotage semantics.
@@ -101,18 +101,18 @@ In general we will need to deal with nested updates over the original probabilit
 
 \begin{definition}[Sabotage well-formed]
     \label{def:sab-well-found}
-    Let $\model=(W,P,V)$ be a probabilistic Kripke model. Let $\bar{\rho}=\rho_1,\dots,\rho_n$ and ${\overline{wv}}=(w_1,v_1),\ldots,(w_n,v_n)$ be two sequences such that $n\geq 0$, and for all $1\leq i \leq n$, $\rho_i\in]0,1]$ and $w_i,v_i\in W$. 
+    Let $\model=(W,P,V)$ be a probabilistic Kripke model. Let $\bar{\rho}=\rho_1,\dots,\rho_n$ and ${\overline{wv}}=(w_1,v_1),\ldots,(w_n,v_n)$ be two sequences such that $n\geq 0$, and for all $1\leq i \leq n$, $\rho_i\in]0,1[$ and $w_i,v_i\in W$. 
     
     For $0\leq k \leq n$,  $\bar{\rho}_k=\rho_1,\dots,\rho_k$ and ${\overline{wv}}_k=(w_1,v_1),\ldots(w_k,v_k)$ ($k=0$ yields empty sequences, denoted by $\varepsilon$). 
-    We also define $\bar{\rho}\cdot \sigma=\rho_1,\dots,\rho_n,\sigma$ and ${\overline{wv}}\cdot(u,t)=(w_1,v_1),\ldots(w_k,v_k),(u,t)$, and define inductively $P^{-\overline{wv}}_{\bar{\rho}}$ as:
-    $P_{\varepsilon}^{-\varepsilon}=P$ and $P_{\rho_k\cdot\sigma}^{-\overline{wv}\cdot (u,t)}= (P_{\rho_k}^{-\overline{wv}})^{-(u,t)}_\sigma$.
+    We also define $\bar{\rho}\cdot \sigma=\rho_1,\dots,\rho_n,\sigma$ and ${\overline{wv}}_k\cdot(u,t)=(w_1,v_1),\ldots(w_k,v_k),(u,t)$, and define inductively $P^{-\overline{wv}_k}_{\bar{\rho}}$ as:
+    $P_{\varepsilon}^{-\varepsilon}=P$ and $P_{\rho_k\cdot\sigma}^{-\overline{wv}_k\cdot (u,t)}= (P_{\rho_k}^{-\overline{wv}_k})^{-(u,t)}_\sigma$.
 
     Thus, we say that the updated matrix $P^{-\overline{wv}}_{\bar{\rho}}$ is \emph{well-formed (from $P$) for sabotage} if for all $0\leq j < n$, $\rho_{j+1} \leq P^{-{\overline{wv}}_j}_{\bar{\rho}_j}(w_{j+1},v_{j+1})\neq 1$. 
 \end{definition}
 
 \subsection{Probabilistic Bridge Operator}
 
-Now it is time to move to the bridge case, generalizing~\cite{Fervari14,ArecesFH15}, and being more specific than in the graded case from~\cite{FFM25}. The idea is that if there is no way to access some point with a certain probability value, the evaluation is moved to such a point, and the value is added to the traversed edge. This is similar to the graded case, but here we need to be careful to maintain the probability distribution. This is achieved by proportionally transferring the value from other edges to the intended one.
+Now it is time to move to the bridge case, generalizing~\cite{Fervari14,ArecesFH15}, and being more specific than in the graded case from~\cite{FFM25}. A bridge update increases a selected outgoing probability by proportionally decreasing the remaining probabilities in that row of the probability matrix. Notice that this may create a new edge; more precisely, it may assign a positive probability to an edge that previously had probability $0$. This is similar to the graded case, but here we need to be careful to maintain the probability distribution. This is achieved by proportionally transferring the value from other edges to the intended one.
 
 \begin{definition}
 \label{def:br-sem}
@@ -141,7 +141,7 @@ where $\model^{+(w,v)}_\rho = (W, P^{+(w,v)}_\rho,V)$, with:
     \item $P^{+(w,v)}_\rho(s,t)=P(s,t)$, if $s\neq w$.
 \end{itemize}
 
-Again, note that $\model^{+(w,v)}_\rho$ is a well-formed probabilistic Kripke model.
+Again, note that $\model^{+(w,v)}_\rho$ is a well-formed probabilistic Kripke model: $\rho>0$ and $P(w,v)+\rho\leq 1$ imply that $P^{+(w,v)}_\rho(w,v)\leq 1$, and also that the denominator $1-P(w,v)$ above is greater than $0$. 
 \end{definition}
 
 In what follows, we will denote  by $\model , u \equiv_{\mathsf{br}} \model' , u'$ whenever $\model , u \models \varphi$ iff $\model' , u' \models \varphi$ for all $\varphi \in \form $ with the bridge semantics.
@@ -156,7 +156,7 @@ Let us recall the model $(W,P,V)$ from Example \ref{ex1} and check whether $\mod
 \model,v\models\blacklozenge_{0.4} q \ \ \iff \ \ \text{exists } x\in W \text{ s.t. }P(v,x)+0.4 \leq 1,  \text{ and } \model^{+(v,x)}_{0.4}, x \models q.
 \]
 
-We can take $x=t$, and since $P(w,t)+0.4 = 0.4\leq 1$ and $t\in V(q)$ (and thus $\model^{+(v,t)}_{0.4}, t \models q$), we get $\model,v\models\blacklozenge_{0.4} q$.
+Take $x=t$. Since $P(v,t)+0.4 = 0.4\leq 1$ and $t\in V(q)$ (and thus $\model^{+(v,t)}_{0.4}, t \models q$), we get $\model,v\models\blacklozenge_{0.4} q$.
 %$P(v,x)+0.4\leq 1$ implies $x=w$ or $x=t$. Although $w\not\in V(p)$, the formula is satisfied because $\model^{+(v,t)}_{0.4}, t \models p$. Moreover, 
 The model $\model^{+(v,t)}_{0.4}=(W,P^{+(v,t)}_{0.4},V)$ is illustrated in Fig.~\ref{fig:bridge}.
 
@@ -210,10 +210,14 @@ We conclude this section by introducing a local swap modality, inspired by~\cite
     %  \model,w\models p & \iff &  w\in V(p)\\ 
     %  \model,w\models\neg\varphi & \iff & \model,w\not\models\varphi \\         \model,w\models \varphi\vee\psi & \iff & \model,w\models\varphi \text{ or } \model,w\models\psi \\
     % \model,w\models \Diamond_\rho \varphi & \iff &  \displaystyle\sum_{\{v \in W \mid \model,v\models\varphi\}} P(w,v) \geq \rho \\
-    \model,w\models \blacklozenge_\rho \varphi & \iff & \text{there exists }v\in W\text{ s.t. } \\
+    \model,w\models \blacklozenge_\rho \varphi & \iff & \text{there exists }v\in W\setminus\{w\}\text{ s.t. } \\
     && \rho \leq P(w,v)\neq 1,\quad P(v,w)+\rho\leq 1 \text{ and }\model^{*(w,v)}_\rho, v \models\varphi,
     \end{array}
 \]
+
+
+
+
     % \begin{itemize}
     %     \item$\model,w\models p \mbox{ iff } w\in V(p)$;
     %     \item$\model\operatorname{val}(s, \lnot X) = \text{true} \ \text{iff} \ \operatorname{val}(s, X) = \text{false}$;
@@ -232,26 +236,26 @@ where $\model^{*(w,v)}_\rho = (W, P^{*(w,v)}_\rho,V)$, with:
     \item $P^{*(w,v)}_\rho(s,t)=P(s,t)$, if $v\neq s\neq w$.
 \end{itemize}
 
-Again, note that $\model^{*(w,v)}_\rho$ is a well-formed model.
+Again, note that $\model^{*(w,v)}_\rho$ is a well-formed model, explained by the fact that self-loops are not permitted for swaps (condition $v\in W\setminus\{w\}$), since $P^{*(w,w)}_\rho(w,w)$ would no be uniquely defined otherwise (see the two first items above).
 \end{definition}
 
 In what follows, we will denote  by $\model , u \equiv_{\mathsf{sw}} \model' , u'$ whenever $\model , u \models \varphi$ iff $\model' , u' \models \varphi$ for all $\varphi \in \form $ with the swap semantics.
 
 \medskip
 
-The effect of a swap modality is to transfer the probability of an edge $(w,v)$ to its converse $(w,v)$, by adapting both the probabilities of the rest of the successors from the evaluation point $w$ (similar to what is done in sabotage) and that of the successors of $v$ (similarly to what is done in bridge). Example~\ref{ex:swap} illustrates this situation.
+The effect of a swap modality is to transfer the probability of an edge $(w,v)$ to its reverse transition $(v,w)$, by adapting both the probabilities of the rest of the successors from the evaluation point $w$ (similar to what is done in sabotage) and that of the successors of $v$ (similarly to what is done in bridge). Swapping self-loops are forbidden, as explained in the definition of the updated matrix. Example~\ref{ex:swap} illustrates this situation.
 
 \begin{example}\label{ex:swap}
-Consider once again the model $(W,P,V)$ from Example~\ref{ex1}. We want to check whether $\model,v\models\blacklozenge_{0.4} \neg p$. By the semantics we have 
+Consider once again the model $(W,P,V)$ from Example~\ref{ex1}. We want to check whether $\model,v\models\blacklozenge_{0.5} \neg p$. By the semantics we have 
 \[
 \begin{array}{lcl}
-\model,w\models\blacklozenge_{0.5} \neg p  &  \iff & \text{ exists } x\in W \text{ s.t. } 0.5 \leq P(w,x) \neq 1,\ P(x,w)+0.5 \leq 1,  \\ 
-& & \ \ \text{ and } \model^{+(v,x)}_{0.5}, x \models \neg p.
+\model,w\models\blacklozenge_{0.5} \neg p  &  \iff & \text{ exists } x\in W\setminus{w} \text{ s.t. } 0.5 \leq P(w,x) \neq 1,  \\ 
+& & \ \ P(x,w)+0.5 \leq 1, \text{ and } \model^{*(w,x)}_{0.5}, x \models \neg p.
 \end{array}
 \]
-We can take $x=v$, as $0.5\leq P(w,v)=0.6 \neq 1$ and $P(v,w)+0.5= 0.5 \leq 1$. Moreover, $\model^{+(v,t)}_{0.4}, v\models \neg p$, since $v\notin V(p)$ Thus, we get $\model,v\models\blacklozenge_{0.5} \neg p$.
+We can take $x=v$, as $0.5\leq P(w,v)=0.6 \neq 1$ and $P(v,w)+0.5= 0.5 \leq 1$. Moreover, $\model^{*(w,v)}_{0.5}, v\models \neg p$, since $v\notin V(p)$. Thus, we get $\model,w\models\blacklozenge_{0.5} \neg p$.
 %$P(v,x)+0.4\leq 1$ implies $x=w$ or $x=t$. Although $w\not\in V(p)$, the formula is satisfied because $\model^{+(v,t)}_{0.4}, t \models p$. Moreover, 
-The model $\model^{*(w,v)}_{0.5}=(W,P^{+(v,t)}_{0.5},V)$ is illustrated in Fig.~\ref{fig:swap}.
+The model $\model^{*(w,v)}_{0.5}=(W,P^{*(w,v)}_{0.5},V)$ is illustrated in Fig.~\ref{fig:swap}.
 
 \begin{figure}[!ht]
     \centering
@@ -272,7 +276,7 @@ The model $\model^{*(w,v)}_{0.5}=(W,P^{+(v,t)}_{0.5},V)$ is illustrated in Fig.~
               (t) edge [loop below] node {$1$} (t);
            \path (v) edge[bend left] node[left,blue] {\footnotesize $0.5$} (w);
         \end{tikzpicture}
-    \caption{The probabilistic Kripke model $(W,P^{*(w,v)}_{0.4},V)$.}
+    \caption{The probabilistic Kripke model $(W,P^{*(w,v)}_{0.4},V)$ obtained by swapping the edge $(w,v)$ from $\model$ in Example~\ref{ex1}.}
     \label{fig:swap}
 \end{figure}
 \end{example}
@@ -283,10 +287,10 @@ Again, we need to establish when a sequence of updates is well-formed.
 \begin{definition}[Swap well-formed]
     \label{def:swap-well-found}
     Let $\model=(W,P,V)$, $\bar{\rho}=\rho_1,\dots,\rho_n$ and ${\overline{wv}}=(w_1,v_1),\ldots,(w_n,v_n)$ as in Def.~\ref{def:sab-well-found}. Let $P^{*\overline{wv}}_{\bar{\rho}}$
-    be defined analogously to~$P^{-\overline{wv}}_{\bar{\rho}}$. 
+    be defined analogously to~$P^{-\overline{wv}}_{\bar{\rho}}$.
     % For $0\leq k \leq n$,  $\bar{\rho}_k=\rho_1,\dots,\rho_k$ and ${\overline{wv}}_k=(w_1,v_1),\ldots(w_k,v_k)$ ($k=0$ yields empty sequences $\varepsilon$). 
     % We also define $\bar{\rho}\cdot \sigma=\rho_1,\dots,\rho_n,\sigma$ and ${\overline{wv}}\cdot(u,t)=(w_1,v_1),\ldots(w_k,v_k),(u,t)$, and define inductively $P^{-\overline{wv}}_{\bar{\rho}}$ as:
     % $P_{\varepsilon}^{-\varepsilon}=P$ and $P_{\rho_k\cdot\sigma}^{-\overline{wv}\cdot (u,t)}= (P_{\rho_k}^{-\overline{wv}})^{-(u,t)}_\sigma$.
 
-    We say that the updated matrix $P^{*\overline{wv}}_{\bar{\rho}}$ is \emph{well-formed (from $P$) for swap} if for all $0\leq j < n$, $\rho_{j+1}\leq P^{*{\overline{wv}}_j}_{\bar{\rho}_j}(w_{j+1},v_{j+1})\neq 1$ and $P^{*{\overline{wv}}_j}_{\bar{\rho}_j}(v_{j+1},w_{j+1})+\rho_{j+1}\leq 1$. 
+    We say that the updated matrix $P^{*\overline{wv}}_{\bar{\rho}}$ is \emph{well-formed (from $P$) for swap} if for all $0\leq j < n$, $\rho_{j+1}\leq P^{*{\overline{wv}}_j}_{\bar{\rho}_j}(w_{j+1},v_{j+1})\neq 1$, $P^{*{\overline{wv}}_j}_{\bar{\rho}_j}(v_{j+1},w_{j+1})+\rho_{j+1}\leq 1$ and $w_{j+1}\neq v_{j+1}$. 
 \end{definition}

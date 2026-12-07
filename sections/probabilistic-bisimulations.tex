@@ -80,13 +80,13 @@ Finally, we say that $E$ is a $\rho$-swap \emph{bisimulation from $\M$ to $\M'$}
     %     \item $\big(u,P^{*(w,u)}_{\rho}\big)E\big(u',P'^{*(w',u')}_{\rho}\big)$;
     % \end{enumerate} 
 
-    \item[(sw-zig):]  for any $u\in W$ s.t. $\rho\le Q(w,u)\neq 1$ and $Q(u,w)+\rho\le 1$, there is $u'\in W'$ s.t. 
+    \item[(sw-zig):]  for any $u\in W\setminus\{w\}$ s.t. $\rho\le Q(w,u)\neq 1$ and $Q(u,w)+\rho\le 1$, there is $u'\in W'\setminus\{w'\}$ s.t. 
         \begin{enumerate}
             \item $\rho\le Q'(w',u')\neq 1$, $Q'(u',w')+\rho\le 1$ and
             \item $(u,Q_\rho^{*(w,u)})\,E\,(u',Q'^{*(w',u')}_\rho)$.
         \end{enumerate}
 
-    \item[(sw-zag):]  for any $u'\in W'$ s.t. $\rho\le Q'(w',u')\neq 1$ and $P(u',w')+\rho\le 1$, there is $u\in W$ s.t. 
+    \item[(sw-zag):]  for any $u'\in W'\setminus\{w'\}$ s.t. $\rho\le Q'(w',u')\neq 1$ and $Q'(u',w')+\rho\le 1$, there is $u\in W\setminus\{w\}$ s.t. 
         \begin{enumerate}
             \item $\rho\le Q(w,u)\neq 1$, $Q(u,w)+\rho\le 1$ and
             \item $(u,Q_\rho^{*(w,u)})\,E\,(u',Q'^{*(w',u')}_\rho)$.
@@ -184,7 +184,7 @@ In this section we will start by proving that the notions of bisimulation we jus
             \sum_{\{v' \in W' \mid (W',{Q}',V'),v'\models\neg\psi)\}} {Q}'(w',v').
             \end{aligned}
         \]
-        Since for all $w\in W$, $\sum_{v \in W}{Q}(w,v)=1$ and for all $w'\in W'$,  it holds that $\sum_{v' \in W'}{Q}(w',v')=1$, we get  
+        Since for all $w\in W$, $\sum_{v \in W}{Q}(w,v)=1$ and for all $w'\in W'$,  it holds that $\sum_{v' \in W'}{Q'}(w',v')=1$, we get  
         \[
             \sum_{\{v\in W \ \mid \ (W,{Q},V),v\models\psi\}}{Q}(w,v)= \sum_{\{v' \in W' \mid (W',{Q}',V'),v'\models\psi\}} {Q}'(w',v'),
         \]  
@@ -252,14 +252,14 @@ In this section we will start by proving that the notions of bisimulation we jus
     The reciprocal implication is obtained analogously by using \textbf{(br-zag)}.
 
 
-    It remains the verify that the result also holds under swap semantics:
+    It remains to verify that the result also holds under swap semantics:
     \begin{itemize}
-            \item Suppose $\varphi=\blacklozenge_\rho\psi$ and $(W,{Q},V),w\models\blacklozenge_\rho\psi$. Then, there exists $v\in W$ such that
+            \item Suppose $\varphi=\blacklozenge_\rho\psi$ and $(W,{Q},V),w\models\blacklozenge_\rho\psi$. Then, there exists $v\in W\setminus\{w\}$ such that
                 $\rho \leq {Q}(w,v) \neq 1$, 
                 ${Q}(v,w)+\rho\leq 1$, and
                 $(W,{Q}^{*(w,v)}_\rho,V),v\models\psi$. 
-            By \textbf{(sw-zig)} in Def.~\ref{switch_bis}, there exists $v'\in W'$ such that
-               $\rho\le Q'(w',u')\neq 1$, $Q'(u',w')+\rho\le 1$ 
+            By \textbf{(sw-zig)} in Def.~\ref{switch_bis}, there exists $v'\in W'\setminus\{w'\}$ such that
+               $\rho\le Q'(w',v')\neq 1$, $Q'(v',w')+\rho\le 1$ 
                 and 
                 $(v,{Q}^{*(w,v)}_\rho)E(v',{Q}'^{*(w',v')}_\rho)$. 
             Thus, by IH, we obtain 
@@ -381,20 +381,21 @@ It is possible to verify that the following relation is a sabotage-bisimulation:
     \[
     \begin{array}{l@{\,}l}
         E = & \{\big((w,P),(w',P')\big),$ $\big((z,P),(z',P')\big)\} \\ 
-            & \cup \ \{(t,P)\times (t',P'): \ t\in\{u,v,x\}\text{ and }t'\in\{u',v',x',y'\}\}\\
-            & \cup \ \{(z,P^{-(w,z)}_\rho)\times (z',P'^{-(w',z')}_\rho): \ \rho\in ]0,0.5]\}\\
-            &\cup \ \{(t,P^{-(w,t)}_\rho)\times (u',P'^{-(w',u')}_\rho): \ t\in\{u,v\}\text{ and }\rho\in]0,0.2]\}\\
-            & \cup \ \{(x,P^{-(w,x)}_\rho)\times (t',P'^{-(w',t')}_\rho): \ t'\in\{v',x',y'\}\text{ and }\rho\in]0,0.1]\}
+            & \cup \ \{(t,P), (t',P'): \ t\in\{u,v,x\}\text{ and }t'\in\{u',v',x',y'\}\}\\
+            & \cup \ \{(z,P^{-(w,z)}_\rho), (z',P'^{-(w',z')}_\rho): \ \rho\in ]0,0.5]\}\\
+            &\cup \ \{(t,P^{-(w,t)}_\rho), (u',P'^{-(w',u')}_\rho): \ t\in\{u,v\}\text{ and }\rho\in]0,0.2]\}\\
+            & \cup \ \{(x,P^{-(w,x)}_\rho), (t',P'^{-(w',t')}_\rho): \ t'\in\{v',x',y'\}\text{ and }\rho\in]0,0.1]\}
     \end{array}
     \]
-Therefore, $w$ is bisimilar to $w'$, $z$ is bisimilar to $z'$ and $u$, $v$, $x$ are bisimilar to $u'$, $v'$, $x'$, $y'$. Furthermore, the two models above satisfy the same sabotage formulas by Theorem~\ref{th:invariance}.
-
+Therefore, $w$ is bisimilar to $w'$, $z$ is bisimilar to $z'$ and $u$, $v$, $x$ are bisimilar to $u'$, $v'$, $x'$, $y'$. 
+% Furthermore, the two models above satisfy the same sabotage formulas by Theorem~\ref{th:invariance}.
+Clearly $E$ is a sabotage bisimulation. By Theorem~\ref{th:invariance}, every pair of configurations related by $E$ satisfies the same sabotage formulas; in particular, $\M,w\equiv_{\mathsf{sb}}\M',w'$.
 \end{example}
 
 \subsection{Hennessy-Milner Results}
 \label{sec:henmilner}
 
-In this section, we will devote ourselves to the proof of Hennessy-Milner results~\cite{vanbenthem1977modal}. Concretely, we will show that under certain circumstances, the converse of Theorem~\ref{th:invariance} holds for the respective logics. As it is usual in modal logics, these conditions involve some finiteness constraint, namely image finiteness or finite models (see Definition~\ref{def:image-finite}). Classes of models in which bisimulation and logical equivalence coincide, are in general called \emph{Hennessy-Milner classes} (see, e.g.,~\cite{BlackburnRV01}). 
+In this section, we will devote ourselves to the proof of Hennessy-Milner results~\cite{vanbenthem1977modal,HennessyM85}. Concretely, we will show that under certain circumstances, the converse of Theorem~\ref{th:invariance} holds for the respective logics. As it is usual in modal logics, these conditions involve some finiteness constraint, namely image finiteness or finite models (see Definition~\ref{def:image-finite}). Classes of models in which bisimulation and logical equivalence coincide, are in general called \emph{Hennessy-Milner classes} (see, e.g.,~\cite{BlackburnRV01}). 
 
 % \begin{definition}
 %     \label{def:image-finite}
@@ -402,11 +403,15 @@ In this section, we will devote ourselves to the proof of Hennessy-Milner result
 % \end{definition}
 %
 
-The two types of models from Definition~\ref{def:image-finite} will be relevant in our case. Such as it is done for non-probabilistic sabotage and swap in~\cite{ArecesFH15}, image finite suffices to obtain a Hennessy-Milner class. However, this is not the case for bridge, as in infinite model, there exist  infinitely many possible new edges that can be added. In our probabilistic setting, this situation naturally persists. The following remark establishes a property that will be crucial in proving our result.
+The two types of models from Definition~\ref{def:image-finite} will be relevant in our case. Such as it is done for non-probabilistic sabotage and swap in~\cite{ArecesFH15}, image finite suffices to obtain a Hennessy-Milner class. However, this is not the case for bridge, as in infinite model, there exist  infinitely many possible new edges that can be added. In our probabilistic setting, this situation naturally persists. 
+%The following remark establishes a property that will be crucial in proving our result.
 
-\begin{remark}\label{rem:well-formed}
-   Let $\model=(W,P,V)$ be an image finite probabilistic Kripke model.  Then, for all ${Q}$ that is well-formed from $P$ for sabotage, we have that $\model=(W,{Q},V)$ is also image finite.
-\end{remark}
+% \begin{remark}\label{rem:well-formed}
+%    Let $\model=(W,P,V)$ be an image finite probabilistic Kripke model.  Then, for all ${Q}$ that is well-formed from $P$ for sabotage, we have that $\model'=(W,{Q},V)$ is also image finite.
+Let $\model=(W,P,V)$ be an image-finite probabilistic Kripke model. A sabotage update cannot introduce a positive entry outside the previous support of the affected row. A bridge update can introduce at most one new positive entry, namely the selected target, while all other entries of the row are multiplied by a nonnegative factor. A swap update with distinct endpoints combines one update of each kind: the row of $w$ is updated as in sabotage, and the row of $v$ as in bridge. It follows by induction on the length of the history that every finite admissible sabotage, bridge, or swap history preserves image finiteness.
+
+The three operators differ, however, in how many witnesses an update may select. In sabotage and swap, the witness $v$ must satisfy $\rho\le P(w,v)$, so it lies in the support of the row of $w$, which is finite. In bridge, the witness only needs to satisfy $P(w,v)+\rho\le 1$, so every state of $W$ is a candidate, and if $W$ is infinite there are infinitely many possible updates. This is why image finiteness suffices to obtain a Hennessy-Milner class for sabotage and swap, whereas for bridge we need to restrict to finite models.
+% \end{remark}
 
 Then, we can prove that image finite models form a Hennessy-Milner class for sabotage.
 
@@ -423,13 +428,13 @@ We will prove the relation given by:
     E := & \{ ((u,{Q}),(u',{Q}')) \mid  (W,{Q},V), u \equiv_{\mathsf{sb}} (W',{Q}',V') , u' \text{ and } \\
     & \text{ ${Q},{Q'}$ are well-formed for sabotage from $P,P'$ respectively} \} 
 \end{align*}
-is a sabotage bisimulation. Thus, for every $\big((w,{Q}) ,(w',{Q}')\big)\in E$, we have to prove that conditions \textbf{(atom)}, \textbf{(sab-zig)}, \textbf{(sab-zag)}, and \textbf{(p-zigzag)} hold. Notice that by Remark~\ref{rem:well-formed}, models whose underlying probability matrices are ${Q}$ and ${Q}'$, are image-finite models.
+is a sabotage bisimulation. Thus, for every $\big((w,{Q}) ,(w',{Q}')\big)\in E$, we have to prove that conditions \textbf{(atom)}, \textbf{(sab-zig)}, \textbf{(sab-zag)}, and \textbf{(p-zigzag)} hold. Notice that models whose underlying probability matrices are ${Q}$ and ${Q}'$, are image-finite models.
 % While doing so, we will denote $\bar{\model}=(W,{Q},V)$ and $\bar{\model}'=(W',{Q}',V)$.
 
 \begin{description}
     \item[(atom):] follows immediately from definition of $E$. 
 
-    \item[\textbf{(sab-zig)}:] let $u \in W$ be such that $\rho \leq {Q}(w,u) \neq 1$. We have to prove that there exists $u'$ such that items 1 and 2 from \textbf{(sab-zig)} hold. First, notice that, since $\rho \neq 1 $, we have that $(W,{Q},V), w \models \blacklozenge_{\rho} \top$. Thus, we also have that $(W',{Q}',V'), w' \models \blacklozenge_{\rho} \top$ (by definition of $E$). Therefore, there exists $u' \in W'$ such that $\rho \leq {Q}'(w',u') \neq 1$, proving item 1. To prove item~2, aiming for a contradiction we assume that for every $u' \in W'$ such that $ \rho \leq {Q}'(w', u') < 1$,  we have $\big(\big(u, {Q}_{\rho}^{-(w,u)}\big), \big(u', {Q}'^{-(w',u')}_{\rho}\big)\big) \notin E$. So, for each such $u'$ there exists $\varphi'$ such that $(W,{Q}^{-(w,u)}_{\rho},V),u\models \varphi'$ and $(W',{Q}'^{-(w',u')}_{\rho},V'),u'\not\models \varphi'$. Since $(W',{Q}'^{-(w',u')}_{\rho},V')$ is image finite, we have only a finite set $\{u'_1,\dots,u'_n\}$ of worlds satisfying the condition. Thus there are $\{ \varphi_1,\dots,\varphi_n \}$ such that $(W,{Q}^{-(w,u)}_{\rho},V),u\models \varphi_i$ and $(W',{Q'}_{\rho}^{-(w',u'_i)},V'),u'_i\not\models \varphi_i$. Let us define $\varphi = \bigwedge \varphi_i$, we get a contradiction because $(W,{Q},V), w \models \blacklozenge_{\rho} \varphi$ but $(W',{Q}',V'), w' \not\models \blacklozenge_{\rho} \varphi$. Hence, item 2 holds. Condition \textbf{(sab-zag)} follows in an analogous way.
+    \item[\textbf{(sab-zig)}:] let $u \in W$ be such that $\rho \leq {Q}(w,u) \neq 1$. We have to prove that there exists $u'$ such that items 1 and 2 from \textbf{(sab-zig)} hold. First, notice that, since $\rho \neq 1 $ and by our hypothesis about $u$, we have that $(W,{Q},V), w \models \blacklozenge_{\rho} \top$. Thus, we also have that $(W',{Q}',V'), w' \models \blacklozenge_{\rho} \top$ (by definition of $E$). Therefore, there exists $u' \in W'$ such that $\rho \leq {Q}'(w',u') \neq 1$, proving item 1. To prove item~2, aiming for a contradiction we assume that for every $u' \in W'$ such that $ \rho \leq {Q}'(w', u') < 1$,  we have $\big(\big(u, {Q}_{\rho}^{-(w,u)}\big), \big(u', {Q}'^{-(w',u')}_{\rho}\big)\big) \notin E$. So, for each such $u'$ there exists $\varphi'$ such that $(W,{Q}^{-(w,u)}_{\rho},V),u\models \varphi'$ and $(W',{Q}'^{-(w',u')}_{\rho},V'),u'\not\models \varphi'$. Since $(W',{Q}'^{-(w',u')}_{\rho},V')$ is image finite, we have only a finite set $\{u'_1,\dots,u'_n\}$ of worlds satisfying the condition. Thus there are $\{ \varphi_1,\dots,\varphi_n \}$ such that $(W,{Q}^{-(w,u)}_{\rho},V),u\models \varphi_i$ and $(W',{Q'}_{\rho}^{-(w',u'_i)},V'),u'_i\not\models \varphi_i$. Let us define $\varphi = \bigwedge \varphi_i$, we get a contradiction because $(W,{Q},V), w \models \blacklozenge_{\rho} \varphi$ but $(W',{Q}',V'), w' \not\models \blacklozenge_{\rho} \varphi$. Hence, item 2 holds. Condition \textbf{(sab-zag)} follows in an analogous way.
 
     \item[\textbf{(p-zigzag)}:] 
     let $U \subseteq W$ and set $\rho = \sum_{u \in U} {Q}(w,u)$. We define the following subsets of $W'$:
@@ -444,7 +449,7 @@ is a sabotage bisimulation. Thus, for every $\big((w,{Q}) ,(w',{Q}')\big)\in E$,
     is well-formed, by finiteness of $U_0$ and $T'_0$. 
     By construction, $(W,{Q},V), w \models \Diamond_\rho \varphi$, so $(W',{Q}',V') , w' \models \Diamond_\rho \varphi$ necessarily holds. Thus,
     \[
-        \sum_{\{u'\in W' \mid (W',{Q}',V'),u' \models \varphi \}}{Q}(w',u')\geq \rho.
+        \sum_{\{u'\in W' \mid (W',{Q}',V'),u' \models \varphi \}}{Q'}(w',u')\geq \rho.
     \]
     Finally, observe that 
     \[ 
@@ -453,12 +458,12 @@ is a sabotage bisimulation. Thus, for every $\big((w,{Q}) ,(w',{Q}')\big)\in E$,
                             & =&  U' \cup (T'\setminus T'_0)
         \end{array}
     \]
-    From that observation, we obtain $\{u' \in W' \mid (W',{Q}',V'),u' \models \varphi \} \subseteq W' \setminus T'_0 = U' \cup (T' \setminus T'_0) $, yielding the following inequalities:
+    From that observation, we obtain $\{u' \in W' \mid (W',{Q'},V'),u' \models \varphi \} \subseteq W' \setminus T'_0 = U' \cup (T' \setminus T'_0) $, yielding the following inequalities:
     \begin{align*}
-        \rho &\leq \sum_{\{u'\in W' \mid (W',{Q}',V'),u' \models \varphi \}}{Q}(w',u') \\
-        &\leq \sum_{u'\in U'\cup (T'\setminus T'_0)}{Q}(w',u')\\
-        &= \sum_{u'\in U'}{Q}(w',u') + \sum_{T'\setminus T'_0}{Q}(w',u')\\
-        &= \sum_{u'\in U'}{Q}(w',u') + 0 \qedhere
+        \rho &\leq \sum_{\{u'\in W' \mid (W',{Q'},V'),u' \models \varphi \}}{Q'}(w',u') \\
+        &\leq \sum_{u'\in U'\cup (T'\setminus T'_0)}{Q'}(w',u')\\
+        &= \sum_{u'\in U'}{Q'}(w',u') + \sum_{T'\setminus T'_0}{Q'}(w',u')\\
+        &= \sum_{u'\in U'}{Q'}(w',u') + 0 \qedhere
     \end{align*}
     %let $U \subseteq W$ and set $\rho = \sum_{u \in U} P(w,u)$. We define the following two subsets of $W'$:
     %    \begin{align*}
@@ -482,7 +487,7 @@ Once a Hennessy-Milner result for sabotage has been established over models with
 % Let us define $E$ like in the sabotage case but using the $\equiv_{\mathsf{br}}$ notion. 
 We will prove the relation given by:
 \begin{align*}
-    E := & \{ ((u,{Q}),(u',{Q}')) \mid  (W,{Q},V), u \equiv_{\mathsf{br}} (W,{Q}',V) , u ' \text{ and} \\
+    E := & \{ ((u,{Q}),(u',{Q}')) \mid  (W,{Q},V), u \equiv_{\mathsf{br}} (W',{Q'},V') , u' \text{ and} \\
     & \text{ ${Q},{Q'}$ are well-formed for bridge from $P,P'$ respectively} \} 
 \end{align*}
 is a bridge bisimulation. Again, every well-formed ${Q},{Q'}$ are guaranteed to be finite provided that $\model$ and $\model'$ are finite models.
@@ -505,12 +510,12 @@ We need to prove that, for  $\big((w,{Q}) ,(w',{Q}')\big)\in E$, conditions \tex
     \item[\textbf{(p-zigzag)}:] For $U \subseteq W$, let $\rho = \sum_{u \in U} {Q}(w,u)$. Define the following sets:
         \begin{align*}
             U' &= \{ u' \in W' \mid \text{there exists } u\in U \text{ such that } (u',{Q}')\in E[(u,{Q})] \} \\
-            T' &= W' \setminus U' 
+            T' &= W' \setminus U'.
         \end{align*}
-    We need to show that $\sum_{u'\in U'} {Q}'(w',u') \geq \rho$. Given $u\in U$ and $v'~\in~T'$, since $(v', {Q}') \notin E[(u,{Q})]$, there is $\varphi_{v'}^{u}\in\form $ such that $(W,{Q},V) , u \models \varphi_{v'}^{u}$ and $(W',{Q}',V') , v' \not\models \varphi_{v'}^{u}$. As the models are finite, we have that $\varphi = \bigvee_{u\in U} \bigwedge_{v'\in V'} \varphi_{v'}^{u} $ belongs to $\form$.
+    We need to show that $\sum_{u'\in U'} {Q}'(w',u') \geq \rho$. Given $u\in U$ and $v'~\in~T'$, since $(v', {Q}') \notin E[(u,{Q})]$, there is $\varphi_{v'}^{u}\in\form $ such that $(W,{Q},V) , u \models \varphi_{v'}^{u}$ and $(W',{Q}',V') , v' \not\models \varphi_{v'}^{u}$. As the models are finite, we have that $\varphi = \bigvee_{u\in U} \bigwedge_{v'\in T'} \varphi_{v'}^{u} $ belongs to $\form$.
     By construction, $(W,{Q},V) , w \models \Diamond_\rho \varphi$, so $(W'{Q}',V') , w' \models \Diamond_\rho \varphi$. Since $\varphi$ only holds for $U'$, we have that
     \[
-        \sum_{u'\in U'}{Q}(w',u')\geq \rho. \qedhere
+        \sum_{u'\in U'}{Q'}(w',u')\geq \rho. \qedhere
     \]
 \end{description}
 \end{proof}
@@ -530,7 +535,7 @@ We finish this section with the corresponding Hennessy-Milner result under swap 
 \begin{proof}
 We will prove the relation given by:
 \begin{align*}
-    E := & \{ ((u,{Q}),(u',{Q}')) \mid  (W,{Q},V), u \equiv_{\mathsf{sw}} (W,{Q}',V) , u ' \text{ and} \\
+    E := & \{ ((u,{Q}),(u',{Q}')) \mid  (W,{Q},V), u \equiv_{\mathsf{sw}} (W,'{Q'},V') , u' \text{ and} \\
     & \text{ ${Q},{Q'}$ are well-formed for swap from $P,P'$ respectively} \} 
 \end{align*}
 is a swap bisimulation. % Again, every well-formed ${Q},{Q'}$ are guaranteed to be finite provided that $\model$ and $\model'$ are finite models.
@@ -542,7 +547,7 @@ We need to prove that, for  $\big((w,{Q}) ,(w',{Q}')\big)\in E$, conditions \tex
 
     \item[\textbf{(p-zigzag)}:]  it follows in a similar way as in the proof of Theorem~\ref{th:hm-sab}.
          
-    \item[(sw-zig):] let $u \in W$ be such that $\rho \leq Q(w,u) \neq 1 $ and $Q(u,w) + \rho \leq 1$. We have to prove that there exists $u'$ such that items 1 and 2 from \textbf{(sw-zig)} hold. Again, it is easy to see that $(W,{Q},V) , w \models \blacklozenge_{\rho} \top $. Since $(w,{Q})E(w',{Q}')$, we have that $(W',{Q}',V') , w' \models \blacklozenge_{\rho} \top $, so there exists $u'$ such that $\rho \leq Q(w',u') \neq 1 $ and $Q(u',w') + \rho \leq 1$, proving item 1. To prove item 2, aiming for a contradiction we assume that for every $u' \in W'$, such that $\rho \leq Q(w',u') \neq 1$ and $Q(u',w') + \rho \leq 1$, we have $\big ( \big ( u, {Q}_{\rho}^{*(w,u)} \big ), \big ( u',{Q}'^{*(w',u')}_{\rho}\big )\big ) \notin E$. So, for each $u'$ there exists $\varphi'$ such that $(W,{Q}^{*(w,u)}_{\rho},V) , u \models \varphi'$ and $(W',{Q}'^{*(w',u')}_{\rho},V') , u' \not \models \varphi'$. Since $0 < \rho$  and $\rho \leq Q(w', u')$, there is only a finite number of elements satisfying the conditions. Therefore, we can define $\varphi = \bigwedge \varphi_{u'}$ and we yield a contradiction, since $(W,{Q},V) , w \models \blacklozenge_\rho \varphi$ and $(W',{Q}',V') , w' \not \models \blacklozenge_\rho \varphi$, hence proving item 2. Condition \textbf{(sw-zag)} follows in an analogous way. \qedhere
+    \item[(sw-zig):] let $u \in W\setminus\{w\}$ be such that $\rho \leq Q(w,u) \neq 1 $ and $Q(u,w) + \rho \leq 1$. We have to prove that there exists $u'\in W'\setminus\{w'\}$ such that items 1 and 2 from \textbf{(sw-zig)} hold. Again, it is easy to see that $(W,{Q},V) , w \models \blacklozenge_{\rho} \top $. Since $(w,{Q})E(w',{Q}')$, we have that $(W',{Q}',V') , w' \models \blacklozenge_{\rho} \top $, so there exists $u'$ such that $\rho \leq Q'(w',u') \neq 1 $ and $Q'(u',w') + \rho \leq 1$, proving item 1. To prove item 2, aiming for a contradiction we assume that for every $u' \in W'$, such that $\rho \leq Q'(w',u') \neq 1$ and $Q'(u',w') + \rho \leq 1$, we have $\big ( \big ( u, {Q}_{\rho}^{*(w,u)} \big ), \big ( u',{Q}'^{*(w',u')}_{\rho}\big )\big ) \notin E$. So, for each $u'$ there exists $\varphi'$ such that $(W,{Q}^{*(w,u)}_{\rho},V) , u \models \varphi'$ and $(W',{Q}'^{*(w',u')}_{\rho},V') , u' \not \models \varphi'$. Since $0 < \rho$  and $\rho \leq Q'(w', u')$, there is only a finite number of elements satisfying the conditions. Therefore, we can define $\varphi = \bigwedge \varphi_{u'}$ and we yield a contradiction, since $(W,{Q},V) , w \models \blacklozenge_\rho \varphi$ and $(W',{Q}',V') , w' \not \models \blacklozenge_\rho \varphi$, hence proving item 2. Condition \textbf{(sw-zag)} follows in an analogous way. \qedhere
 %    % let $U \subseteq W$ and set $\rho = \sum_{u \in U} {Q}(w,u)$. We define the following subsets of $W'$:
     % \begin{align*}
     %       U' &= \{ u' \in W'\mid \text{there exists } u\in U \text{ such that } (u',{Q}')\in E[(u,{Q})] \} \\

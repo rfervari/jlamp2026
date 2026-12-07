@@ -4,9 +4,9 @@
 \subsection{Syntax and Semantics}
 
 In this section we present some preliminary notions over probabilistic logics. 
-In what follows, let $\prop$ be a non-empty countable set of atomic propositions. Also, for every relation $E\subseteq S\times S$, we use the abbreviation:
+In what follows, let $\prop$ be a non-empty countable set of atomic propositions. Also, for every relation $E\subseteq X \times Y$, and $U\subseteq X$, we use the abbreviation:
 \[ 
-    E[U]=\{v \in S  \mid (u,v)\in E \text{ for some }u\in U \}. 
+    E[U]=\{v \in Y  \mid (u,v)\in E \text{ for some }u\in U \}. 
 \] 
 
 \begin{definition} A \emph{probabilistic Kripke model} is a tuple $\M=(W,P, V)$ where:
@@ -154,7 +154,7 @@ To illustrate how the satisfaction of formulas is evaluated on a probabilistic K
     \label{fig:classic}
 \end{figure}
 
-Let $\prop=\{p,q\}$, $\model$ is formally defined as the tuple $(W,P,V)$, where $W=\{u,v,w,t\}$, $P$ is the transition probability matrix depicted in Table~\ref{prob_matrix} and $V: \prop\rightarrow 2^W$ is defined such that $V(p)=\{u,w,t\}$ and $V(q)=\{v,t\}$.
+Let $\prop=\{p,q\}$. Define $\model=(W,P,V)$, where $W=\{u,v,w,t\}$, $P$ is the transition probability matrix depicted in Table~\ref{prob_matrix} and $V: \prop\rightarrow 2^W$ is defined such that $V(p)=\{u,w,t\}$ and $V(q)=\{v,t\}$.
 
 \begin{table}[!ht]
     \centering
@@ -250,7 +250,7 @@ which is false. Therefore, $\M,w \not\models \Diamond_{0.5}(p \vee \Diamond_{0.8
 
 %NEW defintion
 
-We now introduce a definition of bisimulation for the basic probabilistic case. While the classical definition usually defines bisimulation as an equivalence relation over the states of a probabilistic Kripke model, we introduce a version here to relate two different probabilistic Kripke models.
+We now introduce a definition of bisimulation for the basic probabilistic case. While the classical definition usually defines bisimulation as an equivalence relation over the states of a single probabilistic Kripke model, we introduce a version here to relate two different probabilistic Kripke models.
 
 In~\cite{Panangaden2011}, Panangaden studies probabilistic structures with labeled edges but without propositions. There, the author introduces the notion of a dynamic relation, based on the work of van Breugel and Worrell~\cite{BW01b,BW01a}, which is not required to be an equivalence relation. He also proves that the existence of a dynamic relation implies the existence of a bisimulation, and obtains the invariance and Hennessy-Milner theorems for finite models. Although that paper does not consider propositions, we use it as the basis for our definition in a setting that does.
 
@@ -316,9 +316,9 @@ With these definitions at hand, we are able to prove the following characterizat
 \[  
     \M,w \models \varphi \text{ iff } \M',w' \models \varphi.
 \]
-Moreover, if $\M$ and $\M'$ are image finite, then the converse also holds.
+Moreover, whenever $\M$ and $\M'$ are image finite, $\model,w$ and $\model',w'$ satisfy the same formulas implies that exists a probabilistic bisimulation $E$ such that $wEw'$.
 \end{theorem}
 
 \begin{proof}
-    The proof is obtained as a fragment of the proofs of Theorems~\ref{th:invariance} and \ref{th:hm-sab}, that will be presented later on the paper.
+    The proof is obtained as a particular case of the proofs of Theorems~\ref{th:invariance} and \ref{th:hm-sab}, that will be presented later on the paper.
 \end{proof}
