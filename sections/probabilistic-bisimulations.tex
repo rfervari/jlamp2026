@@ -441,7 +441,7 @@ is a sabotage bisimulation. Thus, for every $\big((w,{Q}) ,(w',{Q}')\big)\in E$,
     \[
         S' := \{u' \in W' \mid \rho \leq Q'(w',u') \neq 1\}
     \]
-    of candidates satisfying item~1 is non-empty. Since $\rho > 0$ is a fixed constant, $S'$ is finite. 
+    of candidates satisfying item~1 is non-empty. Since $\model'$ is image-finite and $\rho > 0$ is a fixed constant, $S'$ is a finite set. 
     %for every $u' \in S'$ satisfies $Q'(w',u') > 0$, so $S'$ is contained in the support of $Q'(w',\cdot)$, which is finite, as pointed out before. 
     Hence $S' = \{u'_1,\dots,u'_n\}$ with $n \geq 1$. Notice that for each $u'_i \in S'$, the matrices $Q^{-(w,u)}_{\rho}$ and $Q'^{-(w',u'_i)}_{\rho}$ are well-formed for sabotage.
 
@@ -512,7 +512,23 @@ We need to prove that, for  $\big((w,{Q}) ,(w',{Q}')\big)\in E$, conditions \tex
 
     % \item[(univ):] \textcolor{blue}{To be completed?}
 
-    \item[\textbf{(br-zig)}:] let $u \in W$ be such that ${Q}(w,u) + \rho \leq 1 $. We have to prove that there exists $u'$ such that items 1 and 2 from \textbf{(br-zig)} hold. As in the case for sabotage, it holds that $(W,{Q},V) , w \models \blacklozenge_{\rho} \top $. Since $(w,{Q})E(w',{Q}')$, we have that $(W',{Q}',V') , w' \models \blacklozenge_{\rho} \top $, so there exists $u'$ such that ${Q}'(w',u') + \rho \leq 1$. Thus, item 1 holds. Now, aiming for a contradiction, let us assume item 2 does not hold, i.e., for every $u'\in W'$ such that ${Q}'(w',u') + \rho \leq 1$, we have that $\big ( \big ( u, {Q}_{\rho}^{+(w,u)} \big ), \big ( u',{Q}'^{+(w',u')}_{\rho}\big )\big ) \notin E$. Therefore, for each $u'$ such that ${Q}'(w',u') + \rho \leq 1 $, there exists $\varphi_{u'}$ that satisfies that $(W,{Q}_{\rho}^{+(w,u)},V) , u \models \varphi_u'$ and $(W',{Q'}_{\rho}^{+(w',u')},V') , u' \not \models \varphi_u'$. Since $W'$ is finite, we can define $\varphi = \blacklozenge_\rho \bigwedge \varphi_{u'}$. This yields a contradiction, since $(W,{Q},V) , w \models \varphi$ and $(W',{Q}',V') , w' \not \models \varphi$, hence proving item 2. Condition \textbf{(br-zag)} follows in an analogous way.
+    % \item[\textbf{(br-zig)}:] let $u \in W$ be such that ${Q}(w,u) + \rho \leq 1 $. We have to prove that there exists $u'$ such that items 1 and 2 from \textbf{(br-zig)} hold. As in the case for sabotage, it holds that $(W,{Q},V) , w \models \blacklozenge_{\rho} \top $. Since $(w,{Q})E(w',{Q}')$, we have that $(W',{Q}',V') , w' \models \blacklozenge_{\rho} \top $, so there exists $u'$ such that ${Q}'(w',u') + \rho \leq 1$. Thus, item 1 holds. Now, aiming for a contradiction, let us assume item 2 does not hold, i.e., for every $u'\in W'$ such that ${Q}'(w',u') + \rho \leq 1$, we have that $\big ( \big ( u, {Q}_{\rho}^{+(w,u)} \big ), \big ( u',{Q}'^{+(w',u')}_{\rho}\big )\big ) \notin E$. Therefore, for each $u'$ such that ${Q}'(w',u') + \rho \leq 1 $, there exists $\varphi_{u'}$ that satisfies that $(W,{Q}_{\rho}^{+(w,u)},V) , u \models \varphi_u'$ and $(W',{Q'}_{\rho}^{+(w',u')},V') , u' \not \models \varphi_u'$. Since $W'$ is finite, we can define $\varphi = \blacklozenge_\rho \bigwedge \varphi_{u'}$. This yields a contradiction, since $(W,{Q},V) , w \models \varphi$ and $(W',{Q}',V') , w' \not \models \varphi$, hence proving item 2. Condition \textbf{(br-zag)} follows in an analogous way.
+    
+
+    \item[\textbf{(br-zig)}:] let $u \in W$ be such that ${Q}(w,u) + \rho \leq 1 $. We have to prove that there exists $u'$ such that items 1 and 2 from \textbf{(br-zig)} hold. First, notice that, by our hypothesis about $u$, we have that $(W,Q,V), w \models \blacklozenge_{\rho} \top$. Thus, we also have that $(W',Q',V'), w' \models \blacklozenge_{\rho} \top$ (by definition of $E$). Therefore, the set
+        \[
+            S' := \{u' \in W' \mid Q'(w',u')+\rho \leq 1\}
+        \]
+    of candidates satisfying item~1 is non-empty. Moreover, $S'$ is finite because $W'$ is finite, so let $S' = \{u'_1,\dots,u'_n\}$ with $n \geq 1$.
+
+    For each $u'_i \in S'$, the matrices $Q^{+(w,u)}_{\rho}$ and $Q'^{+(w',u'_i)}_{\rho}$ are well-formed for bridge, and $u$ and $u'_i$ satisfy the precondition of the operator. 
+    % Hence, the pair $\big((u,Q^{+(w,u)}_\rho),(u'_i,Q'^{+(w',u'_i)}_\rho)\big)$ belongs to $E$ if and only if $(W,Q^{+(w,u)}_{\rho},V),u \equiv_b (W',Q'^{+(w',u'_i)}_{\rho},V'),u'_i$.
+
+    We claim that item~2 holds for some $u'_i \in S'$; since every element of $S'$ satisfies item~1, this yields one $u'$ satisfying both items. Aiming for a contradiction, assume that $\big(\big(u, Q_{\rho}^{+(w,u)}\big), \big(u'_i, Q'^{+(w',u'_i)}_{\rho}\big)\big) \notin E$, for every $i \in \{1,\dots,n\}$.  
+    Then, for each $i$ there exists $\varphi_i$ such that $(W,Q^{+(w,u)}_{\rho},V),u\models \varphi_i$ and $(W',Q'^{+(w',u'_i)}_{\rho},V'),u'_i\not\models \varphi_i$ (taking $\neg\varphi_i$ if necessary). Let us define $\varphi = \bigwedge_{i=1}^{n} \varphi_i$. 
+    This yields a contradiction, since $(W,{Q},V) , w \models \varphi$ and $(W',{Q}',V') , w' \not \models \varphi$, hence proving item 2 for some $u' \in S'$, which also satisfies item~1. Condition \textbf{(br-zag)} follows in an analogous way.
+
+
     %     \begin{align*}
     %         {Q}'(w',u') + \rho &< 1 \\
     %         {Q}'(w',u') + 1 - {Q}(w,u) - \delta &< 1 \\
@@ -536,9 +552,9 @@ We need to prove that, for  $\big((w,{Q}) ,(w',{Q}')\big)\in E$, conditions \tex
 
 We finish this section with the corresponding Hennessy-Milner result under swap semantics. 
 
-\begin{remark}\label{rem:well-formed-swap}
-   Let $\model=(W,P,V)$ be an image finite probabilistic Kripke model.  Then, for all ${Q}$ that is well-formed from $P$ for swap, we have that $\model=(W,{Q},V)$ is also image finite.
-\end{remark}
+% \begin{remark}\label{rem:well-formed-swap}
+%    Let $\model=(W,P,V)$ be an image finite probabilistic Kripke model.  Then, for all ${Q}$ that is well-formed from $P$ for swap, we have that $(W,{Q},V)$ is also image finite.
+% \end{remark}
 
 \begin{theorem}
     [Hennessy-Milner for swap]
@@ -560,7 +576,13 @@ We need to prove that, for  $\big((w,{Q}) ,(w',{Q}')\big)\in E$, conditions \tex
 
     \item[\textbf{(p-zigzag)}:]  it follows in a similar way as in the proof of Theorem~\ref{th:hm-sab}.
          
-    \item[(sw-zig):] let $u \in W\setminus\{w\}$ be such that $\rho \leq Q(w,u) \neq 1 $ and $Q(u,w) + \rho \leq 1$. We have to prove that there exists $u'\in W'\setminus\{w'\}$ such that items 1 and 2 from \textbf{(sw-zig)} hold. Again, it is easy to see that $(W,{Q},V) , w \models \blacklozenge_{\rho} \top $. Since $(w,{Q})E(w',{Q}')$, we have that $(W',{Q}',V') , w' \models \blacklozenge_{\rho} \top $, so there exists $u' \neq w'$ such that $\rho \leq Q'(w',u') \neq 1 $ and $Q'(u',w') + \rho \leq 1$, proving item 1. To prove item 2, aiming for a contradiction we assume that for every $u' \in W' \setminus \{w'\}$, such that $\rho \leq Q'(w',u') \neq 1$ and $Q'(u',w') + \rho \leq 1$, we have $\big ( \big ( u, {Q}_{\rho}^{*(w,u)} \big ), \big ( u',{Q}'^{*(w',u')}_{\rho}\big )\big ) \notin E$. So, for each $u'$ there exists $\varphi'$ such that $(W,{Q}^{*(w,u)}_{\rho},V) , u \models \varphi'$ and $(W',{Q}'^{*(w',u')}_{\rho},V') , u' \not \models \varphi'$. Since $0 < \rho$  and $\rho \leq Q'(w', u')$, there is only a finite number of elements satisfying the conditions. Therefore, we can define $\varphi = \bigwedge \varphi_{u'}$ and we yield a contradiction, since $(W,{Q},V) , w \models \blacklozenge_\rho \varphi$ and $(W',{Q}',V') , w' \not \models \blacklozenge_\rho \varphi$, hence proving item 2. Condition \textbf{(sw-zag)} follows in an analogous way. \qedhere
+    \item[(sw-zig):] let $u \in W\setminus\{w\}$ be such that $\rho \leq Q(w,u) \neq 1 $ and $Q(u,w) + \rho \leq 1$. We have to prove that there exists $u'\in W'\setminus\{w'\}$ such that items 1 and 2 from \textbf{(sw-zig)} hold. Again, it is easy to see that $(W,{Q},V) , w \models \blacklozenge_{\rho} \top $. Since $(w,{Q})E(w',{Q}')$, we have that $(W',{Q}',V') , w' \models \blacklozenge_{\rho} \top$, so there exists $u' \neq w'$ such that $\rho \leq Q'(w',u') \neq 1 $ and $Q'(u',w') + \rho \leq 1$. 
+    Therefore, the set
+        \[
+            S' := \{u' \in W'\setminus\{w'\} \mid Q'(w',u')+\rho \leq 1\}
+        \]
+    of candidates satisfying item~1 is non-empty, and also finite since $\model'$ is image finite and $\rho>0$ is a fixed constant. So let $S' = \{u'_1,\dots,u'_n\}$ with $n \geq 1$.
+    We notice also that the matrices ${Q}_{\rho}^{*(w,u)}$ and ${Q}'^{*(w',u_i')}_{\rho}$, for all $i\in\{1,\ldots,n\}$ are well-formed for swap. Aiming for a contradiction we assume that for every $u_i \in S'$,$\big ( \big ( u, {Q}_{\rho}^{*(w,u)} \big ), \big ( u',{Q}'^{*(w',u_i')}_{\rho}\big )\big ) \notin E$. So, for each $u_i'$ there exists $\varphi_i$ such that $(W,{Q}^{*(w,u)}_{\rho},V) , u \models \varphi_i$ and $(W',{Q}'^{*(w',u_i')}_{\rho},V') , u' \not \models \varphi_i$. Since $S'$ is finite, we can define $\varphi = \bigwedge_{i=1}^{n} \varphi_{i}$ and we yield a contradiction, since $(W,{Q},V) , w \models \blacklozenge_\rho \varphi$ and $(W',{Q}',V') , w' \not \models \blacklozenge_\rho \varphi$. Thus, item 2 holds for some $u'\in S'$ which also satisfies item 1. Condition \textbf{(sw-zag)} follows in an analogous way.\qedhere
 %    % let $U \subseteq W$ and set $\rho = \sum_{u \in U} {Q}(w,u)$. We define the following subsets of $W'$:
     % \begin{align*}
     %       U' &= \{ u' \in W'\mid \text{there exists } u\in U \text{ such that } (u',{Q}')\in E[(u,{Q})] \} \\
