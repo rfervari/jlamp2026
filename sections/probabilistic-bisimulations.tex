@@ -526,7 +526,7 @@ We need to prove that, for  $\big((w,{Q}) ,(w',{Q}')\big)\in E$, conditions \tex
 
     We claim that item~2 holds for some $u'_i \in S'$; since every element of $S'$ satisfies item~1, this yields one $u'$ satisfying both items. Aiming for a contradiction, assume that $\big(\big(u, Q_{\rho}^{+(w,u)}\big), \big(u'_i, Q'^{+(w',u'_i)}_{\rho}\big)\big) \notin E$, for every $i \in \{1,\dots,n\}$.  
     Then, for each $i$ there exists $\varphi_i$ such that $(W,Q^{+(w,u)}_{\rho},V),u\models \varphi_i$ and $(W',Q'^{+(w',u'_i)}_{\rho},V'),u'_i\not\models \varphi_i$ (taking $\neg\varphi_i$ if necessary). Let us define $\varphi = \bigwedge_{i=1}^{n} \varphi_i$. 
-    This yields a contradiction, since $(W,{Q},V) , w \models \varphi$ and $(W',{Q}',V') , w' \not \models \varphi$, hence proving item 2 for some $u' \in S'$, which also satisfies item~1. Condition \textbf{(br-zag)} follows in an analogous way.
+    This yields a contradiction, since $(W,{Q},V) , w \models \blacklozenge_{\rho} \varphi$ and $(W',{Q}',V') , w' \not \models \blacklozenge_{\rho} \varphi$, hence proving item 2 for some $u' \in S'$, which also satisfies item~1. Condition \textbf{(br-zag)} follows in an analogous way.
 
 
     %     \begin{align*}
@@ -579,7 +579,7 @@ We need to prove that, for  $\big((w,{Q}) ,(w',{Q}')\big)\in E$, conditions \tex
     \item[(sw-zig):] let $u \in W\setminus\{w\}$ be such that $\rho \leq Q(w,u) \neq 1 $ and $Q(u,w) + \rho \leq 1$. We have to prove that there exists $u'\in W'\setminus\{w'\}$ such that items 1 and 2 from \textbf{(sw-zig)} hold. Again, it is easy to see that $(W,{Q},V) , w \models \blacklozenge_{\rho} \top $. Since $(w,{Q})E(w',{Q}')$, we have that $(W',{Q}',V') , w' \models \blacklozenge_{\rho} \top$, so there exists $u' \neq w'$ such that $\rho \leq Q'(w',u') \neq 1 $ and $Q'(u',w') + \rho \leq 1$. 
     Therefore, the set
         \[
-            S' := \{u' \in W'\setminus\{w'\} \mid Q'(w',u')+\rho \leq 1\}
+            S' := \{u' \in W'\setminus\{w'\} \mid \rho \leq Q'(w',u') \neq 1 \text{ and } Q'(u',w') + \rho \leq 1 \}
         \]
     of candidates satisfying item~1 is non-empty, and also finite since $\model'$ is image finite and $\rho>0$ is a fixed constant. So let $S' = \{u'_1,\dots,u'_n\}$ with $n \geq 1$.
     We notice also that the matrices ${Q}_{\rho}^{*(w,u)}$ and ${Q}'^{*(w',u_i')}_{\rho}$, for all $i\in\{1,\ldots,n\}$ are well-formed for swap. Aiming for a contradiction we assume that for every $u_i \in S'$,$\big ( \big ( u, {Q}_{\rho}^{*(w,u)} \big ), \big ( u',{Q}'^{*(w',u_i')}_{\rho}\big )\big ) \notin E$. So, for each $u_i'$ there exists $\varphi_i$ such that $(W,{Q}^{*(w,u)}_{\rho},V) , u \models \varphi_i$ and $(W',{Q}'^{*(w',u_i')}_{\rho},V') , u' \not \models \varphi_i$. Since $S'$ is finite, we can define $\varphi = \bigwedge_{i=1}^{n} \varphi_{i}$ and we yield a contradiction, since $(W,{Q},V) , w \models \blacklozenge_\rho \varphi$ and $(W',{Q}',V') , w' \not \models \blacklozenge_\rho \varphi$. Thus, item 2 holds for some $u'\in S'$ which also satisfies item 1. Condition \textbf{(sw-zag)} follows in an analogous way.\qedhere
