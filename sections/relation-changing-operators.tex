@@ -249,7 +249,7 @@ The effect of a swap modality is to transfer the probability of an edge $(w,v)$ 
 Consider once again the model $(W,P,V)$ from Example~\ref{ex1}. We want to check whether $\model,w\models\blacklozenge_{0.5} \neg p$. By the semantics we have 
 \[
 \begin{array}{lcl}
-\model,w\models\blacklozenge_{0.5} \neg p  &  \iff & \text{ exists } x\in W\setminus{w} \text{ s.t. } 0.5 \leq P(w,x) \neq 1,  \\ 
+\model,w\models\blacklozenge_{0.5} \neg p  &  \iff & \text{ exists } x\in W\setminus\{w\} \text{ s.t. } 0.5 \leq P(w,x) \neq 1,  \\ 
 & & \ \ P(x,w)+0.5 \leq 1, \text{ and } \model^{*(w,x)}_{0.5}, x \models \neg p.
 \end{array}
 \]
