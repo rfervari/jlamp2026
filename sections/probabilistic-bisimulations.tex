@@ -542,7 +542,7 @@ We need to prove that, for  $\big((w,{Q}) ,(w',{Q}')\big)\in E$, conditions \tex
             T' &= W' \setminus U'.
         \end{align*}
     We need to show that $\sum_{u'\in U'} {Q}'(w',u') \geq \rho$. Given $u\in U$ and $v'~\in~T'$, since $(v', {Q}') \notin E[(u,{Q})]$, there is $\varphi_{v'}^{u}\in\form $ such that $(W,{Q},V) , u \models \varphi_{v'}^{u}$ and $(W',{Q}',V') , v' \not\models \varphi_{v'}^{u}$. As the models are finite, we have that $\varphi = \bigvee_{u\in U} \bigwedge_{v'\in T'} \varphi_{v'}^{u} $ belongs to $\form$.
-    By construction, $(W,{Q},V) , w \models \Diamond_\rho \varphi$, so $(W'{Q}',V') , w' \models \Diamond_\rho \varphi$. Since $\varphi$ only holds for $U'$, we have that
+    By construction, $(W,{Q},V) , w \models \Diamond_\rho \varphi$, so $(W',{Q}',V') , w' \models \Diamond_\rho \varphi$. Since $\varphi$ only holds for $U'$, we have that
     \[
         \sum_{u'\in U'}{Q'}(w',u')\geq \rho. \qedhere
     \]
@@ -564,7 +564,7 @@ We finish this section with the corresponding Hennessy-Milner result under swap 
 \begin{proof}
 We will prove the relation given by:
 \begin{align*}
-    E := & \{ ((u,{Q}),(u',{Q}')) \mid  (W,{Q},V), u \equiv_{\mathsf{sw}} (W,'{Q'},V') , u' \text{ and} \\
+    E := & \{ ((u,{Q}),(u',{Q}')) \mid  (W,{Q},V), u \equiv_{\mathsf{sw}} (W',{Q'},V') , u' \text{ and} \\
     & \text{ ${Q},{Q'}$ are well-formed for swap from $P,P'$ respectively} \} 
 \end{align*}
 is a swap bisimulation. % Again, every well-formed ${Q},{Q'}$ are guaranteed to be finite provided that $\model$ and $\model'$ are finite models.
@@ -582,7 +582,7 @@ We need to prove that, for  $\big((w,{Q}) ,(w',{Q}')\big)\in E$, conditions \tex
             S' := \{u' \in W'\setminus\{w'\} \mid \rho \leq Q'(w',u') \neq 1 \text{ and } Q'(u',w') + \rho \leq 1 \}
         \]
     of candidates satisfying item~1 is non-empty, and also finite since $\model'$ is image finite and $\rho>0$ is a fixed constant. So let $S' = \{u'_1,\dots,u'_n\}$ with $n \geq 1$.
-    We notice also that the matrices ${Q}_{\rho}^{*(w,u)}$ and ${Q}'^{*(w',u_i')}_{\rho}$, for all $i\in\{1,\ldots,n\}$ are well-formed for swap. Aiming for a contradiction we assume that for every $u_i \in S'$,$\big ( \big ( u, {Q}_{\rho}^{*(w,u)} \big ), \big ( u',{Q}'^{*(w',u_i')}_{\rho}\big )\big ) \notin E$. So, for each $u_i'$ there exists $\varphi_i$ such that $(W,{Q}^{*(w,u)}_{\rho},V) , u \models \varphi_i$ and $(W',{Q}'^{*(w',u_i')}_{\rho},V') , u' \not \models \varphi_i$. Since $S'$ is finite, we can define $\varphi = \bigwedge_{i=1}^{n} \varphi_{i}$ and we yield a contradiction, since $(W,{Q},V) , w \models \blacklozenge_\rho \varphi$ and $(W',{Q}',V') , w' \not \models \blacklozenge_\rho \varphi$. Thus, item 2 holds for some $u'\in S'$ which also satisfies item 1. Condition \textbf{(sw-zag)} follows in an analogous way.\qedhere
+    We notice also that the matrices ${Q}_{\rho}^{*(w,u)}$ and ${Q}'^{*(w',u_i')}_{\rho}$, for all $i\in\{1,\ldots,n\}$ are well-formed for swap. Aiming for a contradiction we assume that for every $u_i' \in S'$,$\big ( \big ( u, {Q}_{\rho}^{*(w,u)} \big ), \big ( u',{Q}'^{*(w',u_i')}_{\rho}\big )\big ) \notin E$. So, for each $u_i'$ there exists $\varphi_i$ such that $(W,{Q}^{*(w,u)}_{\rho},V) , u \models \varphi_i$ and $(W',{Q}'^{*(w',u_i')}_{\rho},V') , u' \not \models \varphi_i$. Since $S'$ is finite, we can define $\varphi = \bigwedge_{i=1}^{n} \varphi_{i}$ and we yield a contradiction, since $(W,{Q},V) , w \models \blacklozenge_\rho \varphi$ and $(W',{Q}',V') , w' \not \models \blacklozenge_\rho \varphi$. Thus, item 2 holds for some $u'\in S'$ which also satisfies item 1. Condition \textbf{(sw-zag)} follows in an analogous way.\qedhere
 %    % let $U \subseteq W$ and set $\rho = \sum_{u \in U} {Q}(w,u)$. We define the following subsets of $W'$:
     % \begin{align*}
     %       U' &= \{ u' \in W'\mid \text{there exists } u\in U \text{ such that } (u',{Q}')\in E[(u,{Q})] \} \\

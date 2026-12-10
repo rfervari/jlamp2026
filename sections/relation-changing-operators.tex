@@ -236,7 +236,7 @@ where $\model^{*(w,v)}_\rho = (W, P^{*(w,v)}_\rho,V)$, with:
     \item $P^{*(w,v)}_\rho(s,t)=P(s,t)$, if $v\neq s\neq w$.
 \end{itemize}
 
-Again, note that $\model^{*(w,v)}_\rho$ is a well-formed model, explained by the fact that self-loops are not permitted for swaps (condition $v\in W\setminus\{w\}$), since $P^{*(w,w)}_\rho(w,w)$ would no be uniquely defined otherwise (see the two first items above).
+Again, note that $\model^{*(w,v)}_\rho$ is a well-formed model, explained by the fact that self-loops are not permitted for swaps (condition $v\in W\setminus\{w\}$), since $P^{*(w,w)}_\rho(w,w)$ would not be uniquely defined otherwise (see the two first items above).
 \end{definition}
 
 In what follows, we will denote  by $\model , u \equiv_{\mathsf{sw}} \model' , u'$ whenever $\model , u \models \varphi$ iff $\model' , u' \models \varphi$ for all $\varphi \in \form $ with the swap semantics.
@@ -246,7 +246,7 @@ In what follows, we will denote  by $\model , u \equiv_{\mathsf{sw}} \model' , u
 The effect of a swap modality is to transfer the probability of an edge $(w,v)$ to its reverse transition $(v,w)$, by adapting both the probabilities of the rest of the successors from the evaluation point $w$ (similar to what is done in sabotage) and that of the successors of $v$ (similarly to what is done in bridge). Swapping self-loops are forbidden, as explained in the definition of the updated matrix. Example~\ref{ex:swap} illustrates this situation.
 
 \begin{example}\label{ex:swap}
-Consider once again the model $(W,P,V)$ from Example~\ref{ex1}. We want to check whether $\model,v\models\blacklozenge_{0.5} \neg p$. By the semantics we have 
+Consider once again the model $(W,P,V)$ from Example~\ref{ex1}. We want to check whether $\model,w\models\blacklozenge_{0.5} \neg p$. By the semantics we have 
 \[
 \begin{array}{lcl}
 \model,w\models\blacklozenge_{0.5} \neg p  &  \iff & \text{ exists } x\in W\setminus{w} \text{ s.t. } 0.5 \leq P(w,x) \neq 1,  \\ 
